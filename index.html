@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="PhotoMotion AI - واجهة لتحويل الصور إلى فيديوهات بالذكاء الاصطناعي">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <title>PhotoMotion AI</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="PhotoMotion AI">
+      <span class="brand-mark">✦</span><span>PhotoMotion <b>AI</b></span>
+    </a>
+    <span class="tag">نسخة تجريبية</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">حرّك صورك بالذكاء الاصطناعي</p>
+      <h1>من صورة ثابتة<br><span>إلى لحظة متحركة</span></h1>
+      <p class="sub">ارفع صورك، اكتب وصف الحركة، وجهّز طلبات الفيديو في مكان واحد.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><span class="step">01</span><h2>اختار الصور</h2></div><span class="muted">يمكنك اختيار أكثر من صورة</span></div>
+      <label class="upload" for="imageInput">
+        <span class="upload-icon">＋</span>
+        <strong>اضغط لاختيار الصور</strong>
+        <small>JPG · PNG · WEBP</small>
+      </label>
+      <input id="imageInput" type="file" accept="image/*" multiple hidden>
+      <div id="previewGrid" class="preview-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><span class="step">02</span><h2>وصف الحركة</h2></div></div>
+      <label class="field-label" for="prompt">اكتب ماذا تريد أن يحدث في الفيديو</label>
+      <textarea id="prompt" rows="4" placeholder="مثال: حركة كاميرا بطيئة للأمام، الشخص يبتسم ويلتفت بشكل طبيعي، مع الحفاظ على ملامح الوجه..."></textarea>
+      <div class="hint">اكتب وصفًا واضحًا للحركة، وحافظ على وصف آمن ومناسب.</div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><span class="step">03</span><h2>إعدادات الفيديو</h2></div></div>
+      <div class="settings-grid">
+        <label>المدة
+          <select id="duration"><option value="5">5 ثوانٍ</option><option value="10">10 ثوانٍ</option></select>
+        </label>
+        <label>الجودة المطلوبة
+          <select id="quality"><option value="480p">480p</option><option value="720p" selected>720p</option><option value="1080p">1080p</option></select>
+        </label>
+        <label>اتجاه الفيديو
+          <select id="orientation"><option value="portrait">طولي 9:16</option><option value="landscape">أفقي 16:9</option><option value="square">مربع 1:1</option></select>
+        </label>
+      </div>
+      <button id="addJob" class="primary">＋ إضافة الطلب إلى القائمة</button>
+      <p class="notice"><b>تنبيه:</b> هذه نسخة واجهة تجريبية. إضافة الطلب تحفظه في القائمة داخل الصفحة فقط؛ توليد فيديو AI حقيقي يحتاج ربط خادم GPU ومحرك توليد مثل ComfyUI مع نموذج فيديو مناسب.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><span class="step">04</span><h2>قائمة الطلبات</h2></div><span id="jobCount" class="count">0 طلب</span></div>
+      <div id="emptyState" class="empty">طلباتك هتظهر هنا بعد إضافتها.</div>
+      <div id="jobs" class="jobs"></div>
+    </section>
+    <footer>PhotoMotion AI <span>·</span> واجهة أولية قيد التطوير</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
