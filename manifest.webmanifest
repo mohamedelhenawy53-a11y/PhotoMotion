@@ -1,0 +1,11 @@
+{
+  "name": "PhotoMotion AI",
+  "short_name": "PhotoMotion",
+  "description": "واجهة PhotoMotion AI لتحضير طلبات تحويل الصور إلى فيديو",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0f18",
+  "theme_color": "#10131d"
+}
